@@ -10,7 +10,7 @@ Diario de tomas, pañales y peso de la bebé. Es una web estática alojada en Gi
 | `app.js` | Toda la lógica y la conexión con Firebase |
 | `firebase-config.js` | **Lo tienes que rellenar tú** con los datos de tu proyecto |
 | `firestore.rules` | Reglas de seguridad: **pon vuestros dos correos** y pégalas en Firebase |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Para instalarla en el móvil como una app y que abra sin conexión |
+| `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Para instalarla en el móvil como una app y que abra sin conexión |
 
 ## Puesta en marcha
 
@@ -27,7 +27,7 @@ Diario de tomas, pañales y peso de la bebé. Es una web estática alojada en Gi
 
 ### 2. Subirla a GitHub Pages
 1. En https://github.com/new crea un repositorio público llamado `bitxisoise`.
-2. Pulsa **Add file → Upload files**, arrastra todos los archivos (la carpeta `icons` incluida) y pulsa **Commit changes**.
+2. Pulsa **Add file → Upload files**, elige todos los archivos (todos van sueltos, sin carpetas; desde el iPhone puedes seleccionarlos todos a la vez en Archivos) y pulsa **Commit changes**.
 3. Ve a **Settings → Pages**. En *Source* elige *Deploy from a branch*, rama `main`, carpeta `/ (root)`, y pulsa **Save**.
 4. En uno o dos minutos estará en `https://TU_USUARIO.github.io/bitxisoise/`.
 5. Vuelve a Firebase → Authentication → **Configuración → Dominios autorizados** → *Añadir dominio* → `TU_USUARIO.github.io`.

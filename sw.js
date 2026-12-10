@@ -1,8 +1,8 @@
 // Guarda la app para que abra aunque no haya conexión. Primero intenta la red,
 // así siempre ves la última versión publicada en GitHub.
-const CACHE = 'bitxisoise-v1';
+const CACHE = 'bitxisoise-v2';
 const FILES = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest',
-  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+  './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
