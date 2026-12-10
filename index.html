@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bitxisoise</title>
+<meta name="description" content="Tomas, pañales y peso de la bebé, compartido entre los dos.">
+<meta name="theme-color" content="#ffe6d5">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bitxisoise"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE tierno y tranquilo, mucho aire, se usa a las 4 de la mañana con una mano
+   IDEA la cartilla de salud infantil: hojas de registro con las horas colgadas al margen
+   PICTURE el reloj de tomas: tiempo sin tomar en grande, la próxima debajo, un botón gordo
+   COLOUR blanco, banda melocotón, frambuesa de acento; de noche ciruela profunda
+   TYPE Nunito redondeada · LAYOUT una columna con pestañas abajo, nunca más ancha que la pantalla */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1220);--ink:light-dark(#2b1d2f,#f6e9f0);--mute:light-dark(#7a6672,#bba5b2);--band:light-dark(#ffe6d5,#35212d);--alt:light-dark(#fff8f3,#22172a);--card:light-dark(#fff,#2a1d30);--line:light-dark(#f0dcd0,#47323e);--acc:light-dark(#b0306a,#ff8fbd);--on:light-dark(#fff,#1b1220);--wt:light-dark(#2f6fa8,#8cc4ff);--pee:light-dark(#b98a00,#ffd25e);--poo:light-dark(#87562a,#e0ad7c);--mat:light-dark(#b0306a,#ff8fbd);--for:light-dark(#6a4fc4,#b9a6ff);--tom:light-dark(#2f6fa8,#8cc4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overscroll-behavior-x:none;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}.band{padding:24px max(5vw,16px)}.band.alt{background:var(--alt)}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}h2{font-size:24px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.logo{flex:none;border-radius:12px;margin-top:2px}
+.tb{align-items:center}
+#login{min-height:100dvh;display:grid;place-items:center;background:var(--band);padding:24px 16px}
+.lg{width:min(380px,100%);text-align:center}.lg h1{font-size:44px;margin:12px 0 4px}.lg p{color:var(--mute);margin:0 0 22px}.lg form{text-align:left;background:var(--card);padding:20px;border-radius:24px}.lg label{margin-bottom:14px}
+.err{color:var(--acc);font-weight:700;min-height:1.5em;margin:0 0 8px}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--band);z-index:20}#boot.hide{display:none}
+body.out{padding-bottom:0}body.out .nav{display:none}
+</style>
+</head><body class="out">
+<div id="login" class="hide"><div class="lg">
+ <img src="icons/icon.svg" alt="" width="112" height="112">
+ <h1>Bitxisoise</h1><p>Tomas, pañales y peso, compartido entre los dos.</p>
+ <form id="loginF"><label>Correo<input type="email" name="em" autocomplete="username" required></label>
+ <label>Contraseña<input type="password" name="pw" autocomplete="current-password" required></label>
+ <p class="err" id="lerr"></p><button class="btn" style="width:100%">Entrar</button></form>
+</div></div>
+<div id="boot"><img src="icons/icon.svg" alt="" width="96" height="96"></div>
+<div id="app" class="hide">
+<style>
+.top{background:var(--band);padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 0}
+.tb{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tb h1{font-size:30px}.age{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pill{flex:none;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--mute);white-space:nowrap}
+.clock{background:var(--band);padding:18px max(5vw,16px) 24px}
+.lbl{display:block;color:var(--mute);font-weight:600}
+.big{display:block;font-size:clamp(48px,14vw,80px);line-height:1;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.sub{display:block}
+.nextc{background:var(--card);border-radius:16px;padding:12px 16px;margin:14px 0}
+.nextc b{font-size:22px;font-variant-numeric:tabular-nums}.nextc .lbl{display:inline}.nextc.late{outline:2px solid var(--acc)}.nextc.late b{color:var(--acc)}
+.nextc small{display:block;color:var(--mute);font-size:14px}
+.cta{display:block;width:100%;min-height:64px;border:0;border-radius:20px;background:var(--acc);color:var(--on);font-weight:800;font-size:20px;box-shadow:0 3px 0 #0002;transition:transform .12s}.cta:active{transform:scale(.98)}
+.cta2{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:var(--card);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dp h3{font-size:18px}.dp p{margin:2px 0 12px;color:var(--mute);font-size:15px}
+.dq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dq button{min-height:60px;border:2px dashed var(--line);border-radius:16px;background:var(--bg);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .12s}
+.dq button:active{transform:scale(.95)}.dq i{display:block;width:14px;height:14px;border-radius:50%}
+.i-pee{background:var(--pee)}.i-poo{background:var(--poo)}.i-both{background:linear-gradient(90deg,var(--pee) 50%,var(--poo) 50%)}
+.link{background:none;border:0;padding:10px 0 0;color:var(--acc);font-weight:700;min-height:44px;text-align:left}
+.lastd{color:var(--mute);font-size:15px;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.st{background:var(--alt);border-radius:14px;padding:10px 12px}.st b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.st span{font-size:13px;color:var(--mute)}
+.tl,.dl,.wl{list-style:none;margin:0;padding:0}.day{font-weight:800;margin:20px 0 4px;font-size:15px;color:var(--mute)}.day:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:3.1em 12px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.it time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.it .d{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.it.pee .d{background:var(--pee)}.it.poo .d{background:var(--poo)}.it.both .d{background:linear-gradient(90deg,var(--pee) 50%,var(--poo) 50%)}
+.it small,.wl small{display:block;color:var(--mute)}.x{border:0;background:none;width:44px;height:44px;border-radius:12px;color:var(--mute);font-size:22px}.x:hover{background:var(--line)}
+.empty{color:var(--mute);padding:12px 0}
+.ch{margin-top:26px}.ch h3{font-size:19px}.avg{margin:2px 0 6px;color:var(--mute)}.avg b{color:var(--ink);font-size:18px}.key{margin:0 0 4px;font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.key i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-left:6px}.key i:first-child{margin-left:0}.fig.sm{height:200px}
+.lead{margin:0 0 12px;font-size:17px}.lead b{font-size:28px;color:var(--wt)}
+.fig{position:relative;height:250px;margin-bottom:16px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.wl .g{text-align:right;font-variant-numeric:tabular-nums}.wl .g b{font-size:18px;white-space:nowrap}
+.dl li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dl .dn{font-weight:800}
+.dl .m{color:var(--mute);font-size:15px}.dl b{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row>label{flex:1 1 180px}
+label{display:block;font-weight:600;font-size:15px}label input,label select,textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none;text-align:left}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--on);font-weight:800}.btn.ghost{background:var(--line);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:600}
+.seg input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;font-weight:700}
+.fl{margin:4px 0 0;font-weight:800}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+dialog{border:0;border-radius:24px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#1b122088}dialog h2{margin-bottom:12px}dialog form>label{margin-bottom:14px}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
+.hide{display:none!important}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:0 max(env(safe-area-inset-left),4px) env(safe-area-inset-bottom)}
+.nav button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute)}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{color:var(--acc)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:calc(100% - 24px);transform:translateY(calc(100% + 100px));display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:16px;transition:transform .2s;z-index:9}
+#toast.on{transform:none}#toast button{background:none;border:0;color:inherit;font-weight:800;min-height:44px;padding:0 12px;text-decoration:underline}
+</style>
+<header class="top"><div class="wrap tb"><img class="logo" src="icons/icon.svg" alt="" width="44" height="44"><div style="flex:1"><h1 id="name">Tu bebé</h1><p class="age" id="age">Añade su fecha de nacimiento en Ajustes</p></div><span class="pill" id="status">…</span></div></header>
+
+<main>
+<div data-tab="inicio">
+ <section class="clock"><div class="wrap">
+  <span class="lbl">Sin tomar</span><strong class="big" id="since">—</strong><span class="sub" id="lastFeedDet">Aún no hay tomas registradas</span>
+  <div class="nextc" id="nextc"></div>
+  <button class="cta" data-open="feed">Añadir toma</button>
+ </div></section>
+ <section class="band alt dp"><div class="wrap">
+  <h3>Pañal ahora</h3><p>Un toque y queda apuntado con la hora de este momento.</p>
+  <div class="dq"><button data-quick="pee"><i class="i-pee"></i>Pis</button><button data-quick="poo"><i class="i-poo"></i>Caca</button><button data-quick="both"><i class="i-both"></i>Pis y caca</button></div>
+  <button class="link" data-open="diaper">Apuntar un pañal de antes…</button>
+  <p class="lastd" id="lastDiaper"></p>
+ </div></section>
+ <section class="band"><div class="wrap"><h2>Hoy</h2><div class="stats" id="today"></div><ol class="tl" id="todayList"></ol></div></section>
+</div>
+
+<div data-tab="historial" class="hide">
+ <section class="band"><div class="wrap"><h2>Últimos 7 días</h2><ol class="dl" id="days"></ol></div></section>
+ <section class="band alt"><div class="wrap"><h2>Todos los registros</h2>
+  <div class="seg" id="filt"><label><input type="radio" name="f" value="all" checked><span>Todo</span></label><label><input type="radio" name="f" value="feed"><span>Tomas</span></label><label><input type="radio" name="f" value="diaper"><span>Pañales</span></label></div>
+  <p class="note" style="margin-top:-6px">Toca un registro para cambiar la hora o los datos.</p>
+  <ol class="tl" id="hist"></ol><button class="btn ghost hide" id="more" style="margin-top:16px">Ver más</button>
+ </div></section>
+</div>
+
+<div data-tab="graficas" class="hide">
+ <section class="band"><div class="wrap"><h2>Peso</h2><p class="lead" id="wSum"></p>
+  <button class="btn" data-open="weight" style="margin-bottom:16px">Añadir peso</button>
+  <div class="fig"><svg id="wsvg" role="img" aria-label="Gráfica de evolución del peso"></svg></div>
+  <details><summary>Ver todos los pesos</summary><ol class="wl" id="wRows"></ol></details>
+  <p class="note">Orientativo: es habitual que pierdan algo de peso los primeros días (a menudo hasta un 7–10 %) y lo recuperen hacia las dos semanas. Ante cualquier duda, consulta con tu pediatra o matrona.</p>
+ </div></section>
+ <section class="band alt"><div class="wrap"><h2>Día a día</h2>
+  <div class="seg" id="rng"><label><input type="radio" name="r" value="7" checked><span>7 días</span></label><label><input type="radio" name="r" value="14"><span>14 días</span></label><label><input type="radio" name="r" value="30"><span>30 días</span></label></div>
+  <p class="note" style="margin-top:-6px">Hoy aparece más claro porque aún está en curso. Las medias solo cuentan días completos con registros.</p>
+  <div class="ch"><h3>Leche al día</h3><p class="avg" id="avgMl"></p><p class="key"><i style="background:var(--mat)"></i>Materna <i style="background:var(--for)"></i>Fórmula</p><div class="fig sm"><svg id="cMl" role="img" aria-label="Mililitros de leche al día"></svg></div></div>
+  <div class="ch"><h3>Pecho al día</h3><p class="avg" id="avgMin"></p><div class="fig sm"><svg id="cMin" role="img" aria-label="Minutos de pecho al día"></svg></div></div>
+  <div class="ch"><h3>Tomas al día</h3><p class="avg" id="avgN"></p><div class="fig sm"><svg id="cN" role="img" aria-label="Número de tomas al día"></svg></div></div>
+  <div class="ch"><h3>Pañales al día</h3><p class="avg" id="avgD"></p><p class="key"><i style="background:var(--pee)"></i>Pis <i style="background:var(--poo)"></i>Caca</p><div class="fig sm"><svg id="cD" role="img" aria-label="Pises y cacas al día"></svg></div></div>
+ </div></section>
+</div>
+
+<div data-tab="ajustes" class="hide">
+ <section class="band"><div class="wrap"><h2>Tiempo entre tomas</h2>
+  <p class="note" style="margin-top:0">La próxima toma se calcula sumando este tiempo a la hora de inicio de la última toma registrada. Cámbialo cuando os indiquen otra frecuencia.</p>
+  <div class="seg" id="every"></div>
+ </div></section>
+ <section class="band alt"><div class="wrap"><h2>Datos de la bebé</h2>
+  <form id="babyF"><div class="row"><label>Nombre<input name="nm" autocomplete="off"></label><label>Fecha de nacimiento<input type="date" name="birth"></label><label>Peso al nacer (g)<input type="number" name="bw" inputmode="numeric" min="300" max="8000"></label></div><button class="btn" style="margin-top:14px">Guardar datos</button></form>
+ </div></section>
+ <section class="band"><div class="wrap"><h2>Copia de seguridad</h2>
+  <p class="note" style="margin-top:0">Copia todos los registros como texto, o pega aquí la copia que hiciste en la versión anterior del diario para traer sus datos. Los registros que ya existan se actualizan; no se borra nada.</p>
+  <button class="btn ghost" id="copy">Copiar datos</button>
+  <textarea id="imp" rows="4" style="margin-top:12px" placeholder="Pega aquí una copia…"></textarea>
+  <button class="btn ghost" id="doImp" style="margin-top:10px">Importar copia</button>
+ </div></section>
+ <section class="band alt"><div class="wrap"><h2>Cuenta</h2>
+  <p class="note" style="margin-top:0" id="who"></p>
+  <button class="btn ghost" id="logout">Cerrar sesión</button>
+ </div></section>
+</div>
+</main>
+
+<nav class="nav" aria-label="Secciones">
+ <button data-go="inicio"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Inicio</button>
+ <button data-go="historial"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Historial</button>
+ <button data-go="graficas"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Gráficas</button>
+ <button data-go="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
+
+<dialog id="dlg-feed"><form><h2 id="feedH">Toma</h2><input type="hidden" name="eid">
+ <label>Hora de inicio<input type="datetime-local" name="t" required></label>
+ <div class="chips" data-for="t"><button type="button" data-ago="0">Ahora</button><button type="button" data-ago="15">Hace 15 min</button><button type="button" data-ago="30">Hace 30 min</button><button type="button" data-ago="60">Hace 1 h</button></div>
+ <p class="fl">Pecho</p>
+ <div class="seg"><label><input type="radio" name="side" value="no"><span>No</span></label><label><input type="radio" name="side" value="izq"><span>Izq.</span></label><label><input type="radio" name="side" value="der"><span>Der.</span></label><label><input type="radio" name="side" value="ambos"><span>Ambos</span></label></div>
+ <label class="pm">Minutos de pecho<input type="number" name="min" inputmode="numeric" min="0" max="180"></label>
+ <p class="fl">Biberón</p>
+ <div class="two" style="margin-bottom:14px"><label>Materna (ml)<input type="number" name="mlM" inputmode="numeric" min="0" max="400"></label><label>Fórmula (ml)<input type="number" name="mlF" inputmode="numeric" min="0" max="400"></label></div>
+ <label>Nota<input name="note" autocomplete="off"></label>
+ <div class="acts"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div></form></dialog>
+
+<dialog id="dlg-diaper"><form><h2>Pañal</h2><input type="hidden" name="eid">
+ <label>Hora<input type="datetime-local" name="t" required></label>
+ <div class="chips" data-for="t"><button type="button" data-ago="15">Hace 15 min</button><button type="button" data-ago="30">Hace 30 min</button><button type="button" data-ago="60">Hace 1 h</button><button type="button" data-ago="120">Hace 2 h</button></div>
+ <div class="seg"><label><input type="checkbox" name="pee"><span>Pis</span></label><label><input type="checkbox" name="poo"><span>Caca</span></label></div>
+ <label>Nota<input name="note" autocomplete="off" placeholder="Color, textura…"></label>
+ <div class="acts"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div></form></dialog>
+
+<dialog id="dlg-weight"><form><h2>Peso</h2><input type="hidden" name="eid">
+ <label>Fecha<input type="date" name="d" required></label>
+ <label>Peso (g)<input type="number" name="g" inputmode="numeric" min="300" max="20000" required></label>
+ <label>Nota<input name="note" autocomplete="off" placeholder="Pediatra, báscula de casa…"></label>
+ <div class="acts"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div></form></dialog>
+
+<div id="toast" role="status"><span></span><button>Deshacer</button></div>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
